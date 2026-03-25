@@ -27,7 +27,10 @@ fi
 found_empty=0
 declare -a files_with_empty
 
-for f in "$E2E_DIR"/*.spec.ts; do
+# Find test files recursively (supports .spec.ts and .spec.tsx)
+# Uses find -print0 to safely handle filenames with spaces.
+while IFS= read -r -d '' f; do
+  # skip if not a regular file (safety)
   if [ ! -f "$f" ]; then
     continue
   fi
@@ -57,7 +60,7 @@ for f in "$E2E_DIR"/*.spec.ts; do
     found_empty=1
     files_with_empty+=("$empty_count empty tests in $(basename "$f")")
   fi
-done
+done < <(find "$E2E_DIR" -type f \( -name '*.spec.ts' -o -name '*.spec.tsx' \) -print0)
 
 if [ "$found_empty" -eq 1 ]; then
   echo ""
