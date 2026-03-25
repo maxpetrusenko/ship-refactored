@@ -16,13 +16,10 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "clean": "rm -rf dist",
-    "type-check": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "type-check": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^22.19.3",
-    "typescript": "^5.7.2",
-    "vitest": "^4.0.16"
+    "typescript": "^5.7.2"
   }
 }
