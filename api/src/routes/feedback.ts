@@ -17,7 +17,7 @@ const createFeedbackSchema = z.object({
   title: z.string().min(1).max(500),
   program_id: z.string().uuid(),
   submitter_email: z.string().email().optional(),
-  content: z.any().optional(),
+  content: z.record(z.unknown()).optional(),
 });
 
 const rejectFeedbackSchema = z.object({
