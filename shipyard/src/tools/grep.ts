@@ -32,10 +32,10 @@ export function grepSearch(params: GrepParams): Promise<GrepResult> {
     exec(cmd, { timeout: 15_000, maxBuffer: 5 * 1024 * 1024 }, (error, stdout) => {
       if (error && !stdout) {
         resolve({
-          success: true,
+          success: false,
           matches: '',
           match_count: 0,
-          message: 'No matches found.',
+          message: error?.message ?? 'No matches found.',
         });
         return;
       }
