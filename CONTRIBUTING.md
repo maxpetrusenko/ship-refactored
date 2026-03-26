@@ -10,6 +10,8 @@ We expect all contributors to be respectful and professional in their interactio
 
 ### Reporting Issues
 
+Hello world
+
 If you find a bug or have a feature request:
 
 1. Check existing issues to avoid duplicates
@@ -60,4 +62,3 @@ If you have questions, feel free to open an issue for discussion.
 
 By contributing, you agree that your contributions will be licensed under the MIT License.
 <!-- shipyard-test-run -->
-SHIPYARD_E2E_MARKER
