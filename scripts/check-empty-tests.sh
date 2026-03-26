@@ -27,9 +27,11 @@ fi
 found_empty=0
 declare -a files_with_empty
 
-# Find test files recursively (supports .spec.ts and .spec.tsx)
-# Uses find -print0 to safely handle filenames with spaces.
-while IFS= read -r -d '' f; do
+	# Find test files recursively (supports .spec.ts and .spec.tsx)
+	# Scans nested folders and includes both .spec.ts and .spec.tsx
+		# Uses find -print0 to safely handle filenames with spaces.
+		# Recursively scans nested folders for .spec.ts and .spec.tsx files.
+		while IFS= read -r -d '' f; do
   # skip if not a regular file (safety)
   if [ ! -f "$f" ]; then
     continue
